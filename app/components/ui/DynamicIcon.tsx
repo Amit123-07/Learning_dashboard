@@ -1,5 +1,5 @@
+import { CSSProperties, createElement } from 'react'
 import * as Icons from 'lucide-react'
-import { CSSProperties } from 'react'
 
 interface DynamicIconProps {
   name: string
@@ -9,7 +9,7 @@ interface DynamicIconProps {
 }
 
 export default function DynamicIcon({ name, size = 20, className, style }: DynamicIconProps) {
-  const IconComponent = (Icons as Record<string, Icons.LucideIcon>)[name]
-  if (!IconComponent) return <Icons.BookOpen size={size} className={className} style={style} />
-  return <IconComponent size={size} className={className} style={style} />
+  const icon = (Icons as unknown as Record<string, React.FC<{ size?: number; className?: string; style?: CSSProperties }>>)[name]
+  const Component = icon || Icons.BookOpen
+  return createElement(Component, { size, className, style })
 }
